@@ -103,10 +103,9 @@ describe('renderAnswerMarkdown', () => {
     ).toBe('<p>&lt;script&gt; line start<br>second line</p>\n<p>third</p>\n');
   });
 
-  it('starts a new paragraph at a later line that starts with a tag', () => {
-    // marked's paragraph rule; accepted, no text is lost.
+  it('keeps the line break before a later line that starts with a tag', () => {
     expect(renderAnswerMarkdown('first\n<div> second')).toBe(
-      '<p>first</p>\n<p>&lt;div&gt; second</p>\n',
+      '<p>first<br>&lt;div&gt; second</p>\n',
     );
   });
 

@@ -182,16 +182,17 @@
             })}
           </p>
         {:else}
-          <a class="btn btn-primary" href={PATHS.adminTemplateNew}
-            >{$_('adminTemplates.new')}</a
-          >
+          <a class="btn btn-primary" href={PATHS.adminTemplateNew}>
+            {$_('adminTemplates.new')}
+          </a>
           <button
             type="button"
             class="btn btn-secondary"
             disabled={busy}
             onclick={() => fileInput?.click()}
-            >{$_('templatePortability.import')}</button
           >
+            {$_('templatePortability.import')}
+          </button>
           <input
             type="file"
             accept=".json,application/json"
@@ -227,9 +228,9 @@
                 <p class="template-name">
                   {template.name}
                   {#if template.archivedAt}
-                    <span class="tag tag-neutral"
-                      >{$_('adminTemplates.archivedTag')}</span
-                    >
+                    <span class="tag tag-neutral">
+                      {$_('adminTemplates.archivedTag')}
+                    </span>
                   {/if}
                 </p>
                 {#if template.description}
@@ -253,10 +254,11 @@
                       : 'adminTemplates.editLabel',
                     { values: { name: template.name } },
                   )}
-                  >{template.archivedAt
-                    ? $_('adminTemplates.view')
-                    : $_('adminTemplates.edit')}</a
                 >
+                  {template.archivedAt
+                    ? $_('adminTemplates.view')
+                    : $_('adminTemplates.edit')}
+                </a>
                 {#if template.archivedAt}
                   <button
                     type="button"
@@ -267,8 +269,9 @@
                       values: { name: template.name },
                     })}
                     onclick={() => setArchived(template, false)}
-                    >{$_('adminTemplates.restore')}</button
                   >
+                    {$_('adminTemplates.restore')}
+                  </button>
                 {:else}
                   <button
                     type="button"
@@ -279,8 +282,9 @@
                       values: { name: template.name },
                     })}
                     onclick={() => setArchived(template, true)}
-                    >{$_('adminTemplates.archive')}</button
                   >
+                    {$_('adminTemplates.archive')}
+                  </button>
                 {/if}
               </div>
             </li>

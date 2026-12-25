@@ -99,13 +99,13 @@
       </p>
       <!-- A deleted colleague has no next meeting to schedule. -->
       {#if !lastMeeting.counterpartDeleted}
-        <button type="button" class="btn btn-primary" onclick={scheduleNext}
-          >{$_('pairMeeting.scheduleNext')}</button
-        >
+        <button type="button" class="btn btn-primary" onclick={scheduleNext}>
+          {$_('pairMeeting.scheduleNext')}
+        </button>
       {/if}
-      <a href="/anketas/{lastMeeting.id}" class="btn btn-secondary"
-        >{$_('pairMeeting.openLast')}</a
-      >
+      <a href="/anketas/{lastMeeting.id}" class="btn btn-secondary">
+        {$_('pairMeeting.openLast')}
+      </a>
     </div>
   {/if}
 </main>

@@ -84,9 +84,9 @@
   <ThemeToggle />
   {#if shownName}<span class="user-email text-muted">{shownName}</span>{/if}
   {#if authState.authenticated}
-    <a href="/account" class="account-link text-muted"
-      >{$_('common.accountSettings')}</a
-    >
+    <a href="/account" class="account-link text-muted">
+      {$_('common.accountSettings')}
+    </a>
   {/if}
   {#if authState.authenticated}
     <button

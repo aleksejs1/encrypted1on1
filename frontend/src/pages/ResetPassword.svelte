@@ -126,8 +126,9 @@
 
       <form onsubmit={handleSubmit}>
         <div class="field">
-          <label for="reset-password">{$_('resetPassword.passwordLabel')}</label
-          >
+          <label for="reset-password">
+            {$_('resetPassword.passwordLabel')}
+          </label>
           <input
             id="reset-password"
             class="input"
@@ -163,9 +164,9 @@
         </div>
 
         <div class="field">
-          <label for="reset-confirm"
-            >{$_('resetPassword.confirmPasswordLabel')}</label
-          >
+          <label for="reset-confirm">
+            {$_('resetPassword.confirmPasswordLabel')}
+          </label>
           <input
             id="reset-confirm"
             class="input"

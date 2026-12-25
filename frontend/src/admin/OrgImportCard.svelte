@@ -320,11 +320,11 @@
         onchange={(event) => pickFile(event.currentTarget)}
       />
       {#if file}
-        <span class="text-muted"
-          >{$_('admin.orgImport.fileRows', {
+        <span class="text-muted">
+          {$_('admin.orgImport.fileRows', {
             values: { name: file.name, count: file.table.rows.length },
-          })}</span
-        >
+          })}
+        </span>
       {/if}
     </div>
     {#if fileProblem}
@@ -342,9 +342,9 @@
         {#each COLUMN_KEYS as key (key)}
           {#if namesNeeded || key === 'employeeEmail' || key === 'manager'}
             <div class="field">
-              <label for="org-import-{key}"
-                >{$_(`admin.orgImport.column.${key}`)}</label
-              >
+              <label for="org-import-{key}">
+                {$_(`admin.orgImport.column.${key}`)}
+              </label>
               <select
                 id="org-import-{key}"
                 class="input"
@@ -354,12 +354,12 @@
               >
                 <option value="">{$_('admin.orgImport.columnNone')}</option>
                 {#each table.header as name, index (index)}
-                  <option value={String(index)}
-                    >{name ||
+                  <option value={String(index)}>
+                    {name ||
                       $_('admin.orgImport.columnUnnamed', {
                         values: { number: index + 1 },
-                      })}</option
-                  >
+                      })}
+                  </option>
                 {/each}
               </select>
             </div>

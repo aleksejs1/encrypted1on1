@@ -192,8 +192,9 @@
       {$_('adminReports.overdueInProgressLabel')}:
       <strong
         class="tag {overdueInProgress > 0 ? 'tag-accent' : 'tag-accent-2'}"
-        >{overdueInProgress}</strong
       >
+        {overdueInProgress}
+      </strong>
     </p>
   </div>
 {/snippet}
@@ -212,8 +213,10 @@
         <button
           type="button"
           class="btn btn-secondary"
-          onclick={applyQuarterPreset}>{$_('report.quarterPreset')}</button
+          onclick={applyQuarterPreset}
         >
+          {$_('report.quarterPreset')}
+        </button>
         <div class="range-row">
           <div class="field">
             <label for="range-from">{$_('report.fromLabel')}</label>
@@ -266,25 +269,27 @@
             <span class="tile-value">{report.meetings.completed}</span>
           </div>
           <div class="card tile">
-            <span class="tile-label"
-              >{$_('adminReports.responseRateLabel')}</span
-            >
-            <span class="tile-value"
-              >{Math.round(report.meetings.responseRate * 100)}%</span
-            >
+            <span class="tile-label">
+              {$_('adminReports.responseRateLabel')}
+            </span>
+            <span class="tile-value">
+              {Math.round(report.meetings.responseRate * 100)}%
+            </span>
           </div>
           <div class="card tile">
             <span class="tile-label">{$_('adminReports.overdueLabel')}</span>
             <span
               class="tile-value tag {report.meetings.overdueOpen > 0
                 ? 'tag-accent'
-                : 'tag-accent-2'}">{report.meetings.overdueOpen}</span
+                : 'tag-accent-2'}"
             >
+              {report.meetings.overdueOpen}
+            </span>
           </div>
           <div class="card tile">
-            <span class="tile-label"
-              >{$_('adminReports.goalsAchievedLabel')}</span
-            >
+            <span class="tile-label">
+              {$_('adminReports.goalsAchievedLabel')}
+            </span>
             <span class="tile-value">{report.goals.achievedInRange}</span>
           </div>
         </div>

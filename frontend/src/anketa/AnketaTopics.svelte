@@ -328,14 +328,14 @@
             <!-- Inline Markdown, like the "What else to discuss" entries the
                  list replaces (GitHub issue #165). -->
             <InlineMarkdown class="topic-text" text={item.text} />
-            <span class="tag tag-neutral"
-              >{resolveAuthorLabel(
+            <span class="tag tag-neutral">
+              {resolveAuthorLabel(
                 item.authorId,
                 myUserId,
                 authorNames,
                 $_('anketa.you'),
-              )}</span
-            >
+              )}
+            </span>
             {#if item.authorId === myUserId && !archived}
               <span class="topic-actions">
                 {#if isConfirmingDelete(item.id)}

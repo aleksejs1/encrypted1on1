@@ -113,9 +113,9 @@
     </label>
     {#if !skipNextMeeting}
       <div class="field archive-date-field">
-        <label for="next-meeting-date"
-          >{$_('anketa.nextMeetingDateLabel')}</label
-        >
+        <label for="next-meeting-date">
+          {$_('anketa.nextMeetingDateLabel')}
+        </label>
         <DateInput
           id="next-meeting-date"
           bind:value={nextMeetingDate}
@@ -123,9 +123,9 @@
         />
       </div>
       <div class="field archive-template-field">
-        <label for="next-meeting-type"
-          >{$_('anketa.nextMeetingTypeLabel')}</label
-        >
+        <label for="next-meeting-type">
+          {$_('anketa.nextMeetingTypeLabel')}
+        </label>
         <select
           id="next-meeting-type"
           class="input"
@@ -139,16 +139,16 @@
             <option value={key}>{$_(templatePickerKeys(key).labelKey)}</option>
           {/each}
           {#if defaultMissing}
-            <option value={defaultChoice}
-              >{$_('anketa.nextMeetingTypeSameTemplate')}</option
-            >
+            <option value={defaultChoice}>
+              {$_('anketa.nextMeetingTypeSameTemplate')}
+            </option>
           {/if}
           {#if companyTemplates.length > 0}
             <optgroup label={$_('anketa.nextMeetingTypeCompanyTemplates')}>
               {#each companyTemplates as template (template.id)}
-                <option value={customChoice(template.id)}
-                  >{template.name}</option
-                >
+                <option value={customChoice(template.id)}>
+                  {template.name}
+                </option>
               {/each}
             </optgroup>
           {/if}
@@ -173,8 +173,9 @@
         <!-- Collapsed: the swap is for a pair whose roles were set wrong,
              once, not a choice to weigh at every archive. -->
         <details>
-          <summary class="text-muted">{$_('anketa.archiveMoreOptions')}</summary
-          >
+          <summary class="text-muted">
+            {$_('anketa.archiveMoreOptions')}
+          </summary>
           <label class="radio archive-swap-roles">
             <input
               type="checkbox"

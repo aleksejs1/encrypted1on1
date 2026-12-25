@@ -377,8 +377,10 @@
             }
             event.preventDefault();
             navigate(PATHS.account);
-          }}>{$_('privateNotes.footerExport')}</a
+          }}
         >
+          {$_('privateNotes.footerExport')}
+        </a>
       </p>
     </div>
   {/if}

@@ -514,9 +514,9 @@
           </p>
           {#if companyTemplates.length === 0}
             {#if isAdmin}
-              <a class="company-templates-empty" href={PATHS.adminTemplateNew}
-                >{$_('createAnketa.companyTemplatesCreate')}</a
-              >
+              <a class="company-templates-empty" href={PATHS.adminTemplateNew}>
+                {$_('createAnketa.companyTemplatesCreate')}
+              </a>
             {:else}
               <p class="text-muted company-templates-empty">
                 {$_('createAnketa.companyTemplatesNone')}
@@ -557,11 +557,11 @@
           <!-- For every type, Regular included: a pair on Quick check-ins or
                on a company template stays on it by default. -->
           {$_('createAnketa.pairHasOpenAnketaHowToSwitch')}
-          <a class="open-anketa-link" href="/anketas/{openAnketa.id}"
-            >{$_('createAnketa.pairOpenAnketaLink', {
+          <a class="open-anketa-link" href="/anketas/{openAnketa.id}">
+            {$_('createAnketa.pairOpenAnketaLink', {
               values: { date: formatDisplayDate(openAnketa.meetingDate) },
-            })}</a
-          >
+            })}
+          </a>
         </p>
       {/if}
 

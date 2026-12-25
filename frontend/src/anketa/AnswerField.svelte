@@ -340,9 +340,9 @@
             </form>
           {:else}
             <InlineMarkdown class="entry-text" text={entry.text} />
-            <span class="text-muted entry-date"
-              >{formatDisplayDate(entry.date)}</span
-            >
+            <span class="text-muted entry-date">
+              {formatDisplayDate(entry.date)}
+            </span>
             {#if !readonly}
               <button
                 type="button"
@@ -382,9 +382,9 @@
           bind:value={newEntryText}
           placeholder={$_('answerField.addEntryPlaceholder')}
         />
-        <button type="submit" class="btn btn-secondary"
-          >{$_('common.add')}</button
-        >
+        <button type="submit" class="btn btn-secondary">
+          {$_('common.add')}
+        </button>
       </form>
     {/if}
   {/if}

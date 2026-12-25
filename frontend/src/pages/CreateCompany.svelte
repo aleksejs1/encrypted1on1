@@ -74,22 +74,22 @@
       <p class="text-muted">{$_('common.loading')}</p>
     {:else if !registrationInfo.cloudMode}
       <p class="text-muted">{$_('createCompany.notOpenMessage')}</p>
-      <a href="/" class="btn btn-secondary btn-block"
-        >{$_('signup.backToLogin')}</a
-      >
+      <a href="/" class="btn btn-secondary btn-block">
+        {$_('signup.backToLogin')}
+      </a>
     {:else if submitted}
       <p class="text-muted">{$_('createCompany.sentConfirmation')}</p>
-      <a href="/" class="btn btn-secondary btn-block"
-        >{$_('signup.backToLogin')}</a
-      >
+      <a href="/" class="btn btn-secondary btn-block">
+        {$_('signup.backToLogin')}
+      </a>
     {:else}
       <p class="text-muted subtitle">{$_('createCompany.subtitle')}</p>
 
       <form onsubmit={handleSubmit}>
         <div class="field">
-          <label for="create-company-name"
-            >{$_('createCompany.companyNameLabel')}</label
-          >
+          <label for="create-company-name">
+            {$_('createCompany.companyNameLabel')}
+          </label>
           <input
             id="create-company-name"
             class="input"
@@ -101,9 +101,9 @@
         </div>
 
         <div class="field">
-          <label for="create-company-email"
-            >{$_('createCompany.emailLabel')}</label
-          >
+          <label for="create-company-email">
+            {$_('createCompany.emailLabel')}
+          </label>
           <input
             id="create-company-email"
             class="input"

@@ -240,9 +240,9 @@
         <div class="goal-header">
           {#if isMyGoal}
             <div class="field goal-title-field">
-              <label for="goal-title-{goal.id}"
-                >{$_('anketa.goalTitleLabel')}</label
-              >
+              <label for="goal-title-{goal.id}">
+                {$_('anketa.goalTitleLabel')}
+              </label>
               <input
                 id="goal-title-{goal.id}"
                 type="text"
@@ -253,24 +253,24 @@
           {:else}
             <strong class="goal-title-display">{goal.title}</strong>
           {/if}
-          <span class="tag {GOAL_STATUS_TAG_CLASSES[goal.status]}"
-            >{$_(GOAL_STATUS_KEYS[goal.status])}</span
-          >
-          <span class="tag tag-neutral"
-            >{resolveAuthorLabel(
+          <span class="tag {GOAL_STATUS_TAG_CLASSES[goal.status]}">
+            {$_(GOAL_STATUS_KEYS[goal.status])}
+          </span>
+          <span class="tag tag-neutral">
+            {resolveAuthorLabel(
               goal.authorId,
               myUserId,
               authorNames,
               $_('anketa.you'),
-            )}</span
-          >
+            )}
+          </span>
         </div>
 
         {#if isMyGoal}
           <div class="field">
-            <label for="goal-description-{goal.id}"
-              >{$_('anketa.goalDescriptionLabel')}</label
-            >
+            <label for="goal-description-{goal.id}">
+              {$_('anketa.goalDescriptionLabel')}
+            </label>
             <textarea
               id="goal-description-{goal.id}"
               class="input"
@@ -284,9 +284,9 @@
 
         {#if isMyGoal}
           <div class="field goal-target-date-field">
-            <label for="goal-target-date-{goal.id}"
-              >{$_('anketa.goalTargetDateLabel')}</label
-            >
+            <label for="goal-target-date-{goal.id}">
+              {$_('anketa.goalTargetDateLabel')}
+            </label>
             <DateInput
               id="goal-target-date-{goal.id}"
               bind:value={
@@ -306,24 +306,24 @@
         {#if isMyGoal}
           <div class="goal-actions">
             <div class="field goal-status-field">
-              <label for="goal-status-{goal.id}"
-                >{$_('anketa.goalStatusLabel')}</label
-              >
+              <label for="goal-status-{goal.id}">
+                {$_('anketa.goalStatusLabel')}
+              </label>
               <select
                 id="goal-status-{goal.id}"
                 class="input goal-status-select"
                 bind:value={goal.status}
                 onchange={() => handleUpdateGoalStatus(goal)}
               >
-                <option value="in_progress"
-                  >{$_('anketa.goalStatusInProgress')}</option
-                >
-                <option value="achieved"
-                  >{$_('anketa.goalStatusAchieved')}</option
-                >
-                <option value="cancelled"
-                  >{$_('anketa.goalStatusCancelled')}</option
-                >
+                <option value="in_progress">
+                  {$_('anketa.goalStatusInProgress')}
+                </option>
+                <option value="achieved">
+                  {$_('anketa.goalStatusAchieved')}
+                </option>
+                <option value="cancelled">
+                  {$_('anketa.goalStatusCancelled')}
+                </option>
               </select>
             </div>
             <button
@@ -354,12 +354,12 @@
         <div class="checkpoints">
           {#each allCheckpoints.filter((c) => c.goalId === goal.goalUuid) as checkpoint (checkpoint.id)}
             <div class="checkpoint-row">
-              <span class="text-muted checkpoint-date"
-                >{formatDisplayDate(checkpoint.createdAt)}</span
-              >
-              {#if checkpoint.text}<span class="checkpoint-text"
-                  >{checkpoint.text}</span
-                >{/if}
+              <span class="text-muted checkpoint-date">
+                {formatDisplayDate(checkpoint.createdAt)}
+              </span>
+              {#if checkpoint.text}<span class="checkpoint-text">
+                  {checkpoint.text}
+                </span>{/if}
               {#if checkpoint.statusTag}
                 <span
                   class="tag {CHECKPOINT_STATUS_TAG_CLASSES[

@@ -155,7 +155,7 @@ class JsonExceptionListenerFunctionalTest extends ApiTestCase
         $this->requestThrowing($client, '/api/login', new ConflictHttpException('Already done.'), '{}');
 
         self::assertSame(409, $client->getResponse()->getStatusCode());
-        self::assertSame([], $logger->atLeast('error'));
+        self::assertSame([], $logger->atLeast('warning'));
     }
 
     public function testNotFoundIsNotLogged(): void
@@ -166,7 +166,7 @@ class JsonExceptionListenerFunctionalTest extends ApiTestCase
         $client->request('GET', '/api/no-such-route');
 
         self::assertSame(404, $client->getResponse()->getStatusCode());
-        self::assertSame([], $logger->atLeast('error'));
+        self::assertSame([], $logger->atLeast('warning'));
     }
 
     public function testValidationErrorIsNotLogged(): void
@@ -181,13 +181,13 @@ class JsonExceptionListenerFunctionalTest extends ApiTestCase
 
         self::assertSame(400, $result['status']);
         self::assertArrayHasKey('violations', $result['json']);
-        self::assertSame([], $logger->atLeast('error'));
+        self::assertSame([], $logger->atLeast('warning'));
     }
 
     /**
      * Symfony's own logging of an exception this listener leaves alone goes through the
      * same logger, which is what makes the "logged once" and "not logged" assertions
-     * above mean something.
+     * above mean something. Symfony logs a 4xx as a warning.
      */
     public function testTheRecordingLoggerSeesWhatSymfonyLogs(): void
     {
@@ -197,7 +197,7 @@ class JsonExceptionListenerFunctionalTest extends ApiTestCase
         $client->request('GET', '/no-such-page-outside-the-api');
 
         self::assertSame(404, $client->getResponse()->getStatusCode());
-        self::assertCount(1, $logger->atLeast('error'));
+        self::assertCount(1, $logger->atLeast('warning'));
     }
 
     private function requestThrowing(KernelBrowser $client, string $path, \Throwable $exception, string $body): void

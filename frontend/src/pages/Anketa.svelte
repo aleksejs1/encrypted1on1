@@ -2153,8 +2153,10 @@
             onclick={() => {
               startCreateAnother(id);
               navigate('/anketas/new');
-            }}>{$_('anketa.createAnother')}</button
+            }}
           >
+            {$_('anketa.createAnother')}
+          </button>
         </p>
       {/if}
       <AnketaHeader
@@ -2284,9 +2286,9 @@
                 <!-- Not a live region: it would be announced on nearly
                      every keystroke into an empty or restored field. -->
                 {#if answersEditUnsaved}
-                  <span class="text-muted answers-edit-unsaved"
-                    >{$_('anketa.unsavedChanges')}</span
-                  >
+                  <span class="text-muted answers-edit-unsaved">
+                    {$_('anketa.unsavedChanges')}
+                  </span>
                 {/if}
               </p>
               <div class="answers-edit-buttons">
@@ -2349,9 +2351,9 @@
                live-update poll can flip `archived` mid-session) slip past:
                the draft stayed editable and Publish stayed enabled with
                nothing checking archived here at all. -->
-            <span class="tag tag-neutral side-publish-btn"
-              >{$_('anketa.badgeArchived')}</span
-            >
+            <span class="tag tag-neutral side-publish-btn">
+              {$_('anketa.badgeArchived')}
+            </span>
           {:else if !myPublished}
             <p class="text-muted save-state">
               {#if saveState === 'saving'}{$_(
@@ -2369,18 +2371,18 @@
               {publishing ? $_('anketa.publishing') : $_('anketa.publish')}
             </button>
           {:else if archived}
-            <span class="tag tag-accent side-publish-btn"
-              >{$_('anketa.badgePublished')}</span
-            >
+            <span class="tag tag-accent side-publish-btn">
+              {$_('anketa.badgePublished')}
+            </span>
           {:else if editingMyAnswers}
             <div class="answers-edit-actions" data-answers-edit="bottom">
               {@render answersEditButtons('bottom')}
             </div>
           {:else}
             <div class="answers-edit-actions" data-answers-edit="bottom">
-              <span class="tag tag-accent side-publish-btn"
-                >{$_('anketa.badgePublished')}</span
-              >
+              <span class="tag tag-accent side-publish-btn">
+                {$_('anketa.badgePublished')}
+              </span>
               <button
                 type="button"
                 class="btn btn-ghost"

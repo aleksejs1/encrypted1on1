@@ -169,20 +169,22 @@
   })}
 </h1>
 <p class="meta">
-  <span class="text-muted"
-    >{$_('anketa.meetingLabel')}
-    {formatDisplayDate(meetingDate)}</span
-  >
-  {#if templateName}<span class="text-muted template-name"
-      >· {templateName}</span
-    >{/if}
-  {#if archived}<span class="tag tag-neutral">{$_('anketa.badgeArchived')}</span
-    >{/if}
-  {#if missed}<span class="tag tag-neutral">{$_('anketa.badgeMissed')}</span
-    >{/if}
-  {#if isOverdue}<span class="tag tag-neutral"
-      >{$_('anketa.badgeNotClosed')}</span
-    >{/if}
+  <span class="text-muted">
+    {$_('anketa.meetingLabel')}
+    {formatDisplayDate(meetingDate)}
+  </span>
+  {#if templateName}<span class="text-muted template-name">
+      · {templateName}
+    </span>{/if}
+  {#if archived}<span class="tag tag-neutral">
+      {$_('anketa.badgeArchived')}
+    </span>{/if}
+  {#if missed}<span class="tag tag-neutral">
+      {$_('anketa.badgeMissed')}
+    </span>{/if}
+  {#if isOverdue}<span class="tag tag-neutral">
+      {$_('anketa.badgeNotClosed')}
+    </span>{/if}
   {#if !archived && !isOverdue && !showReschedule}
     <button
       type="button"
@@ -241,11 +243,11 @@
 
 {#if isOverdue}
   <div class="card elev-sm overdue-card">
-    <strong
-      >{$_('anketa.notClosedHeading', {
+    <strong>
+      {$_('anketa.notClosedHeading', {
         values: { date: formatDisplayDate(meetingDate) },
-      })}</strong
-    >
+      })}
+    </strong>
     <!-- Only leads to the archive form further down the page (GitHub issue
          #201): closing a meeting has options of its own, so it isn't
          duplicated here. -->

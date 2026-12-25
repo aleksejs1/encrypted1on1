@@ -377,9 +377,9 @@
               <p role="alert" class="banner-error">{editError}</p>
             {/if}
           {:else}
-            <span class="author"
-              >{authorNames[comment.authorId] ?? comment.authorId}:</span
-            >
+            <span class="author">
+              {authorNames[comment.authorId] ?? comment.authorId}:
+            </span>
             <InlineMarkdown class="comment-text" text={comment.text} />
             {#if comment.authorId === currentUserId}
               {#if confirmingDeleteId === comment.id}

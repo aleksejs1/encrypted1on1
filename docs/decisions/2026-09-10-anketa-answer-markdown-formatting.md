@@ -205,7 +205,8 @@ editor:
   link), and a reference link like `[x][y]` shows as its source;
 - a line starting with an HTML tag that interrupts a paragraph in CommonMark (`</div>`, `<script>`,
   `<!--` and the like) still starts a new paragraph, so the line break before it shows as a
-  paragraph gap. No text is lost.
+  paragraph gap. No text is lost. (No longer true since `marked` 18.4: with the block-HTML rule
+  off, such a line continues the paragraph and its line break shows as an ordinary one.)
 
 The list-entry trade-offs above (emphasis in code-like text, a dropped backslash before
 punctuation, bare URLs linked) already applied to free text since #55.

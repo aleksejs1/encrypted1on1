@@ -220,11 +220,11 @@
                 <th>{$_('adminInvites.sentHeader')}</th>
                 <th>{$_('adminInvites.expiresHeader')}</th>
                 <th>{$_('adminInvites.statusHeader')}</th>
-                <th
-                  ><span class="sr-only"
-                    >{$_('adminInvites.actionsHeader')}</span
-                  ></th
-                >
+                <th>
+                  <span class="sr-only">
+                    {$_('adminInvites.actionsHeader')}
+                  </span>
+                </th>
               </tr>
             </thead>
             <tbody>

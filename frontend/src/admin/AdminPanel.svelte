@@ -349,11 +349,11 @@
   {:else}
     {@const name = fullDisplayName(account.displayName, account.email)}
     <div class="person">
-      <span
-        >{markBlocked && state === 'blocked'
+      <span>
+        {markBlocked && state === 'blocked'
           ? $_('admin.managerBlocked', { values: { name } })
-          : name}</span
-      >
+          : name}
+      </span>
       {#if name !== account.email}
         <span class="text-muted person-email">{account.email}</span>
       {/if}
@@ -415,9 +415,9 @@
           </label>
         {/if}
         <!-- The invite form and its settings are on the Invites tab (GitHub issue #280). -->
-        <a class="invite-link" href={PATHS.adminInvites}
-          >{$_('admin.inviteLink')}</a
-        >
+        <a class="invite-link" href={PATHS.adminInvites}>
+          {$_('admin.inviteLink')}
+        </a>
       </div>
 
       <div class="table-wrap">
@@ -460,9 +460,9 @@
                           : $_('admin.statusActive')}
                     </span>
                     {#if user.isAdmin && state !== 'deleted'}
-                      <span class="tag tag-outline"
-                        >{$_('admin.roleAdmin')}</span
-                      >
+                      <span class="tag tag-outline">
+                        {$_('admin.roleAdmin')}
+                      </span>
                     {/if}
                   </div>
                 </td>
@@ -487,9 +487,9 @@
                       >
                         <option value="">{$_('admin.managerNone')}</option>
                         {#each managerChoices(users, user) as choice (choice.id)}
-                          <option value={choice.id}
-                            >{managerLabel(choice)}</option
-                          >
+                          <option value={choice.id}>
+                            {managerLabel(choice)}
+                          </option>
                         {/each}
                       </select>
                       <button

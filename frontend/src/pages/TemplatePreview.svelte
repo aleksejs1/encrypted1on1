@@ -163,13 +163,15 @@
           type="button"
           class="btn btn-primary"
           disabled={atCap}
-          onclick={install}>{$_('templatePreview.install')}</button
+          onclick={install}
         >
+          {$_('templatePreview.install')}
+        </button>
       {:else if viewer === 'member'}
         <p>{$_('templatePreview.memberHint')}</p>
-        <button type="button" class="btn btn-secondary" onclick={copyLink}
-          >{$_('templatePreview.copyForAdmin')}</button
-        >
+        <button type="button" class="btn btn-secondary" onclick={copyLink}>
+          {$_('templatePreview.copyForAdmin')}
+        </button>
         <CopyableLink status={copyState} link={window.location.href} />
       {:else if viewer === 'failed'}
         <p class="banner-error" role="alert">
@@ -179,8 +181,9 @@
           type="button"
           class="btn btn-secondary"
           onclick={() => void loadViewer()}
-          >{$_('templatePreview.retry')}</button
         >
+          {$_('templatePreview.retry')}
+        </button>
       {:else if viewer === 'guest'}
         <p>{$_('templatePreview.guestHint')}</p>
         <a class="btn btn-primary" href="/">{$_('templatePreview.logIn')}</a>

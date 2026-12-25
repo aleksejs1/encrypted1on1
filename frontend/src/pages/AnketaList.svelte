@@ -400,8 +400,8 @@
       <ul class="card elev-sm long-open">
         {#each longOpen as anketa (anketa.id)}
           <li>
-            <span
-              >{$_('anketaList.longOpenText', {
+            <span>
+              {$_('anketaList.longOpenText', {
                 values: {
                   name: fullDisplayName(
                     anketa.counterpartName,
@@ -409,13 +409,13 @@
                   ),
                   date: formatDisplayDate(anketa.meetingDate),
                 },
-              })}</span
-            >
+              })}
+            </span>
             <!-- Only a link to the meeting's archive form, like the follow-up
                  email's: closing a meeting from the list is GitHub issue #212. -->
-            <a href="/anketas/{anketa.id}{FOLLOW_UP_HASH.close}"
-              >{$_('anketa.closeAndScheduleNext')}</a
-            >
+            <a href="/anketas/{anketa.id}{FOLLOW_UP_HASH.close}">
+              {$_('anketa.closeAndScheduleNext')}
+            </a>
           </li>
         {/each}
       </ul>
@@ -426,15 +426,15 @@
           {#each [1, 2, 3] as step (step)}
             <li>
               <strong>{$_(`anketaList.emptyStep${step}Title`)}</strong>
-              <span class="text-muted"
-                >{$_(`anketaList.emptyStep${step}Text`)}</span
-              >
+              <span class="text-muted">
+                {$_(`anketaList.emptyStep${step}Text`)}
+              </span>
             </li>
           {/each}
         </ol>
-        <a href="/anketas/new" class="btn btn-primary"
-          >{$_('anketaList.emptyCta')}</a
-        >
+        <a href="/anketas/new" class="btn btn-primary">
+          {$_('anketaList.emptyCta')}
+        </a>
       </div>
     {:else}
       <div class="seg view-toggle">
@@ -523,9 +523,9 @@
                     <span class="group-anketa-date">
                       {formatDisplayDate(anketa.meetingDate)}
                       {#if groupRow.templateLabel}
-                        <span class="text-muted"
-                          >· {groupRow.templateLabel}</span
-                        >
+                        <span class="text-muted">
+                          · {groupRow.templateLabel}
+                        </span>
                       {/if}
                     </span>
                     <div class="badges">

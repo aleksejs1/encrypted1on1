@@ -39,9 +39,9 @@
 
     {#if submitted}
       <p class="text-muted">{$_('forgotPassword.sentConfirmation')}</p>
-      <a href="/" class="btn btn-secondary btn-block"
-        >{$_('forgotPassword.backToLogin')}</a
-      >
+      <a href="/" class="btn btn-secondary btn-block">
+        {$_('forgotPassword.backToLogin')}
+      </a>
     {:else}
       <p class="text-muted subtitle">{$_('forgotPassword.subtitle')}</p>
 

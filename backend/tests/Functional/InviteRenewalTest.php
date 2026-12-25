@@ -358,7 +358,8 @@ class InviteRenewalTest extends ApiTestCase
 
         $again = $this->jsonRequest($invitee, 'POST', "/api/activation-tokens/{$rawToken}/request-renewal");
         self::assertSame([410, 'requested'], [$again['status'], $again['json']['renewal']]);
-        self::assertEmailCount(0);
+        // Still only the first request's email.
+        self::assertEmailCount(1);
 
         $lookup = $this->jsonRequest($invitee, 'GET', "/api/activation-tokens/{$rawToken}");
         self::assertSame('requested', $lookup['json']['renewal']);
