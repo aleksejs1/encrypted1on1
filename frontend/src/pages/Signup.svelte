@@ -64,14 +64,14 @@
       <p class="text-muted">{$_('common.loading')}</p>
     {:else if registrationInfo.registrationMode !== 'domain'}
       <p class="text-muted">{$_('signup.notOpenMessage')}</p>
-      <a href="/" class="btn btn-secondary btn-block"
-        >{$_('signup.backToLogin')}</a
-      >
+      <a href="/" class="btn btn-secondary btn-block">
+        {$_('signup.backToLogin')}
+      </a>
     {:else if submitted}
       <p class="text-muted">{$_('signup.sentConfirmation')}</p>
-      <a href="/" class="btn btn-secondary btn-block"
-        >{$_('signup.backToLogin')}</a
-      >
+      <a href="/" class="btn btn-secondary btn-block">
+        {$_('signup.backToLogin')}
+      </a>
     {:else}
       <p class="text-muted subtitle">{$_('signup.subtitle')}</p>
       {#if registrationInfo.allowedEmailDomain}

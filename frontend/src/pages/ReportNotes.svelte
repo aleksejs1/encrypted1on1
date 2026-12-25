@@ -143,9 +143,9 @@
     {:else}
       <div class="card filters">
         <div class="field">
-          <label for="notes-colleague"
-            >{$_('createAnketa.counterpartLabel')}</label
-          >
+          <label for="notes-colleague">
+            {$_('createAnketa.counterpartLabel')}
+          </label>
           <select id="notes-colleague" class="input" bind:value={colleague}>
             <option value={ALL_COLLEAGUES}>{$_('reportNotes.everyone')}</option>
             {#each colleagues as option (option.key)}
@@ -185,9 +185,9 @@
                   <strong>{entry.meeting.displayDate}</strong>
                   <span>{entry.meeting.colleagueLabel}</span>
                   {#if entry.meeting.archived}
-                    <span class="tag tag-neutral"
-                      >{$_('anketaList.badgeArchived')}</span
-                    >
+                    <span class="tag tag-neutral">
+                      {$_('anketaList.badgeArchived')}
+                    </span>
                   {/if}
                 {:else}
                   <!-- No meeting to name or link to: a row this account's
@@ -196,9 +196,9 @@
                 {/if}
               </span>
               {#if entry.meeting}
-                <a href="/anketas/{entry.anketaId}"
-                  >{$_('reportNotes.openMeeting')}</a
-                >
+                <a href="/anketas/{entry.anketaId}">
+                  {$_('reportNotes.openMeeting')}
+                </a>
               {/if}
               {#if entry.text !== null}
                 <button

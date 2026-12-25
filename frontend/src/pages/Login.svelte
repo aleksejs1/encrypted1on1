@@ -168,16 +168,16 @@
         </p>
       {/if}
 
-      <a href="/forgot-password" class="forgot-link"
-        >{$_('login.forgotPassword')}</a
-      >
+      <a href="/forgot-password" class="forgot-link">
+        {$_('login.forgotPassword')}
+      </a>
       {#if signupOpen}
         <a href="/signup" class="signup-link">{$_('login.signUpLink')}</a>
       {/if}
       {#if cloudMode}
-        <a href="/create-company" class="signup-link"
-          >{$_('login.createCompanyLink')}</a
-        >
+        <a href="/create-company" class="signup-link">
+          {$_('login.createCompanyLink')}
+        </a>
       {/if}
     </form>
 

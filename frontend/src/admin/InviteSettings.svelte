@@ -97,19 +97,19 @@
              e.g. a self-hosted operator's own SQL — needs a matching <option> so
              selecting anything else here is a deliberate choice, not a silent
              downgrade from an unmatched <select> defaulting to the first option. -->
-        <option value={registrationMode}
-          >{$_('admin.registrationModeOther', {
+        <option value={registrationMode}>
+          {$_('admin.registrationModeOther', {
             values: { mode: registrationMode },
-          })}</option
-        >
+          })}
+        </option>
       {/if}
     </select>
   </div>
 
   <div class="field">
-    <label for="allowed-email-domain"
-      >{$_('admin.allowedEmailDomainLabel')}</label
-    >
+    <label for="allowed-email-domain">
+      {$_('admin.allowedEmailDomainLabel')}
+    </label>
     <input
       id="allowed-email-domain"
       class="input"

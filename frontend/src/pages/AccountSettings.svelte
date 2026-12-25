@@ -477,9 +477,9 @@
 
       <form onsubmit={handleSubmit}>
         <div class="field">
-          <label for="current-password"
-            >{$_('accountSettings.currentPasswordLabel')}</label
-          >
+          <label for="current-password">
+            {$_('accountSettings.currentPasswordLabel')}
+          </label>
           <input
             id="current-password"
             class="input"
@@ -491,9 +491,9 @@
         </div>
 
         <div class="field">
-          <label for="new-password"
-            >{$_('accountSettings.newPasswordLabel')}</label
-          >
+          <label for="new-password">
+            {$_('accountSettings.newPasswordLabel')}
+          </label>
           <input
             id="new-password"
             class="input"
@@ -529,9 +529,9 @@
         </div>
 
         <div class="field">
-          <label for="confirm-password"
-            >{$_('accountSettings.confirmPasswordLabel')}</label
-          >
+          <label for="confirm-password">
+            {$_('accountSettings.confirmPasswordLabel')}
+          </label>
           <input
             id="confirm-password"
             class="input"
@@ -569,9 +569,9 @@
       <p class="text-muted hint">{$_('accountSettings.displayNameHint')}</p>
       <form onsubmit={handleSaveDisplayName}>
         <div class="field">
-          <label for="display-name"
-            >{$_('accountSettings.displayNameLabel')}</label
-          >
+          <label for="display-name">
+            {$_('accountSettings.displayNameLabel')}
+          </label>
           <input
             id="display-name"
             class="input"
@@ -664,9 +664,9 @@
 
       <form onsubmit={handleDelete}>
         <div class="field">
-          <label for="delete-current-password"
-            >{$_('accountSettings.currentPasswordLabel')}</label
-          >
+          <label for="delete-current-password">
+            {$_('accountSettings.currentPasswordLabel')}
+          </label>
           <input
             id="delete-current-password"
             class="input"

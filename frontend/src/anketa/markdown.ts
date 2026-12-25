@@ -205,8 +205,7 @@ function isBlank(html: string): boolean {
  * The block-HTML rule is disabled too, so a line starting with a tag is an ordinary paragraph
  * whose tags the shared `html` override escapes inline. As a block, a line starting with
  * `<script>` or `<style>` would run to the matching end tag or the end of the answer, and its
- * line breaks would be lost. Such a line still ends the paragraph before it (marked's paragraph
- * rule), so the line break before it shows as a paragraph gap.
+ * line breaks would be lost.
  *
  * The link-reference-definition rule is disabled as well: a line like `[1]: https://example.com`
  * would otherwise render as nothing.
@@ -397,5 +396,5 @@ export function inlineMarkdownToPlainText(source: string): string {
     ...INLINE_SANITIZE_CONFIG,
     RETURN_DOM_FRAGMENT: true,
   });
-  return fragment.textContent ?? '';
+  return fragment?.textContent ?? '';
 }

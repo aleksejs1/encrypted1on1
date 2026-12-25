@@ -736,8 +736,10 @@
             class="btn btn-primary"
             data-action="restore"
             disabled={saving}
-            onclick={restore}>{$_('adminTemplates.restore')}</button
+            onclick={restore}
           >
+            {$_('adminTemplates.restore')}
+          </button>
         </div>
       {/if}
 
@@ -747,9 +749,9 @@
         disabled={archived || saving || reloading || !drawable}
       >
         <div class="field">
-          <label for="template-name"
-            >{$_('adminTemplateEditor.nameLabel')}</label
-          >
+          <label for="template-name">
+            {$_('adminTemplateEditor.nameLabel')}
+          </label>
           <input
             id="template-name"
             class="input"
@@ -770,9 +772,9 @@
         </div>
 
         <div class="field">
-          <label for="template-description"
-            >{$_('adminTemplateEditor.descriptionLabel')}</label
-          >
+          <label for="template-description">
+            {$_('adminTemplateEditor.descriptionLabel')}
+          </label>
           <input
             id="template-description"
             class="input"
@@ -811,9 +813,9 @@
                       <p class="block-title">
                         {#if block.kind === 'builtin'}
                           {question}
-                          <span class="tag tag-neutral"
-                            >{$_('adminTemplateEditor.standardTag')}</span
-                          >
+                          <span class="tag tag-neutral">
+                            {$_('adminTemplateEditor.standardTag')}
+                          </span>
                         {:else}
                           {$_('adminTemplateEditor.customQuestion')}
                         {/if}
@@ -827,8 +829,10 @@
                           aria-label={$_('adminTemplateEditor.moveUpLabel', {
                             values: { question },
                           })}
-                          onclick={() => move(side, index, -1)}>↑</button
+                          onclick={() => move(side, index, -1)}
                         >
+                          ↑
+                        </button>
                         <button
                           type="button"
                           class="btn btn-ghost"
@@ -837,8 +841,10 @@
                           aria-label={$_('adminTemplateEditor.moveDownLabel', {
                             values: { question },
                           })}
-                          onclick={() => move(side, index, 1)}>↓</button
+                          onclick={() => move(side, index, 1)}
                         >
+                          ↓
+                        </button>
                         <button
                           type="button"
                           class="btn btn-ghost"
@@ -847,8 +853,9 @@
                             values: { question },
                           })}
                           onclick={(event) => remove(side, index, event)}
-                          >{$_('adminTemplateEditor.remove')}</button
                         >
+                          {$_('adminTemplateEditor.remove')}
+                        </button>
                       </div>
                     </div>
 
@@ -856,9 +863,9 @@
                       {@const titleError = errorAt(`${path}/title`)}
                       {@const labelError = errorAt(`${path}/field/label`)}
                       <div class="field">
-                        <label for="{path}-title"
-                          >{$_('adminTemplateEditor.questionTitle')}</label
-                        >
+                        <label for="{path}-title">
+                          {$_('adminTemplateEditor.questionTitle')}
+                        </label>
                         <input
                           id="{path}-title"
                           class="input"
@@ -872,9 +879,9 @@
                         </p>
                       </div>
                       <div class="field">
-                        <label for="{path}-type"
-                          >{$_('adminTemplateEditor.answerType')}</label
-                        >
+                        <label for="{path}-type">
+                          {$_('adminTemplateEditor.answerType')}
+                        </label>
                         <select
                           id="{path}-type"
                           class="input"
@@ -887,16 +894,16 @@
                             )}
                         >
                           {#each FIELD_TYPES as type (type)}
-                            <option value={type}
-                              >{$_(`adminTemplateEditor.type.${type}`)}</option
-                            >
+                            <option value={type}>
+                              {$_(`adminTemplateEditor.type.${type}`)}
+                            </option>
                           {/each}
                         </select>
                       </div>
                       <div class="field">
-                        <label for="{path}-label"
-                          >{$_('adminTemplateEditor.fieldLabel')}</label
-                        >
+                        <label for="{path}-label">
+                          {$_('adminTemplateEditor.fieldLabel')}
+                        </label>
                         <input
                           id="{path}-label"
                           class="input"
@@ -943,8 +950,9 @@
                                 )}
                                 onclick={() =>
                                   removeOption(side, index, optionIndex)}
-                                >{$_('adminTemplateEditor.remove')}</button
                               >
+                                {$_('adminTemplateEditor.remove')}
+                              </button>
                             </div>
                             <p
                               id="{path}-option-{number}-error"
@@ -959,8 +967,9 @@
                             data-action="add-option"
                             disabled={block.field.options.length >= MAX_OPTIONS}
                             onclick={() => addOption(side, index)}
-                            >{$_('adminTemplateEditor.addOption')}</button
                           >
+                            {$_('adminTemplateEditor.addOption')}
+                          </button>
                         </fieldset>
                       {/if}
                     {/if}
@@ -974,8 +983,9 @@
                   class="btn btn-secondary"
                   disabled={full}
                   onclick={() => addCustom(side)}
-                  >{$_('adminTemplateEditor.addCustom')}</button
                 >
+                  {$_('adminTemplateEditor.addCustom')}
+                </button>
                 {#if builtinsLeft.length > 0}
                   <!-- A select plus its own button, not add-on-change: arrowing
                      through a closed select fires change in some browsers. -->
@@ -985,13 +995,13 @@
                     disabled={full}
                     bind:value={builtinChoice[side]}
                   >
-                    <option value=""
-                      >{$_('adminTemplateEditor.addStandard')}</option
-                    >
+                    <option value="">
+                      {$_('adminTemplateEditor.addStandard')}
+                    </option>
                     {#each builtinsLeft as questionId (questionId)}
-                      <option value={questionId}
-                        >{$_(builtinQuestionTitleKey(side, questionId))}</option
-                      >
+                      <option value={questionId}>
+                        {$_(builtinQuestionTitleKey(side, questionId))}
+                      </option>
                     {/each}
                   </select>
                   <button
@@ -999,8 +1009,9 @@
                     class="btn btn-secondary"
                     disabled={full || builtinChoice[side] === ''}
                     onclick={() => addBuiltin(side)}
-                    >{$_('adminTemplateEditor.addStandardButton')}</button
                   >
+                    {$_('adminTemplateEditor.addStandardButton')}
+                  </button>
                 {/if}
               </div>
             </section>
@@ -1051,8 +1062,10 @@
             class="btn btn-secondary"
             data-action="reload"
             disabled={reloading}
-            onclick={reload}>{$_('adminTemplateEditor.reload')}</button
+            onclick={reload}
           >
+            {$_('adminTemplateEditor.reload')}
+          </button>
         </div>
       {/if}
       {#if reloadError}
@@ -1090,8 +1103,9 @@
             disabled={!valid}
             aria-pressed={preview}
             onclick={() => (preview = !preview)}
-            >{$_('adminTemplateEditor.preview')}</button
           >
+            {$_('adminTemplateEditor.preview')}
+          </button>
           {#if !valid}
             <!-- A new form's only blocker is usually its still-empty name,
                  whose error isn't shown until the name is touched. -->
@@ -1131,15 +1145,17 @@
               class="btn btn-secondary"
               disabled={!valid}
               onclick={downloadExport}
-              >{$_('templatePortability.download')}</button
             >
+              {$_('templatePortability.download')}
+            </button>
             <button
               type="button"
               class="btn btn-secondary"
               disabled={!valid}
               onclick={copyShareLink}
-              >{$_('templatePortability.copyLink')}</button
             >
+              {$_('templatePortability.copyLink')}
+            </button>
           </div>
           <CopyableLink
             status={currentShare?.link == null

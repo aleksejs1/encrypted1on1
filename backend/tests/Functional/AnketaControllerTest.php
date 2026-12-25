@@ -1528,8 +1528,9 @@ class AnketaControllerTest extends ApiTestCase
         ]);
 
         self::assertSame(200, $result['status']);
-        self::assertEmailCount(1);
-        $message = self::getMailerMessage();
+        // The first email is the "new 1:1" one.
+        self::assertEmailCount(2);
+        $message = self::getMailerMessage(1);
         self::assertInstanceOf(Email::class, $message);
         self::assertSame($manager['email'], $message->getTo()[0]->getAddress());
         self::assertSame('Ihr 1:1 wurde verschoben', $message->getSubject());
@@ -1551,8 +1552,9 @@ class AnketaControllerTest extends ApiTestCase
 
         self::assertSame(200, $result['status']);
         $recipients = array_map(static fn ($message) => $message instanceof Email ? $message->getTo()[0]->getAddress() : null, self::getMailerMessages());
-        self::assertSame([$employee['email']], $recipients);
-        $message = self::getMailerMessage();
+        // The first email is the "new 1:1" one, to the manager.
+        self::assertSame([$manager['email'], $employee['email']], $recipients);
+        $message = self::getMailerMessage(1);
         self::assertInstanceOf(Email::class, $message);
         self::assertSame("{$manager['email']} moved your 1:1 from 2091-03-05 to 2091-03-07.\n\nhttp://localhost:5173/anketas/{$anketaId}", $message->getTextBody());
     }
@@ -1568,7 +1570,8 @@ class AnketaControllerTest extends ApiTestCase
         ]);
 
         self::assertSame(200, $result['status']);
-        self::assertEmailCount(0);
+        // Only the "new 1:1" email.
+        self::assertEmailCount(1);
     }
 
     /** A blocked counterpart can't open the meeting, so gets no email about it. */
@@ -1586,7 +1589,8 @@ class AnketaControllerTest extends ApiTestCase
         ]);
 
         self::assertSame(200, $result['status']);
-        self::assertEmailCount(0);
+        // Only the "new 1:1" email.
+        self::assertEmailCount(1);
     }
 
     public function testRescheduleRejectsOnceArchived(): void

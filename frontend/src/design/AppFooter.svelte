@@ -15,9 +15,9 @@
       <span class="app-footer-version">{versionLabel}</span>
     {/if}
     {#if privacyPolicyUrl}
-      <a href={privacyPolicyUrl} target="_blank" rel="noopener noreferrer"
-        >{$_('common.privacyPolicy')}</a
-      >
+      <a href={privacyPolicyUrl} target="_blank" rel="noopener noreferrer">
+        {$_('common.privacyPolicy')}
+      </a>
     {/if}
   </footer>
 {/if}

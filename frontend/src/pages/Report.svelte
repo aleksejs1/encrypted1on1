@@ -205,9 +205,9 @@
         <select id="report-for" class="input" bind:value={target}>
           <option value="me">{$_('report.me')}</option>
           {#each managerTargets as person (person.id)}
-            <option value={person.id}
-              >{nameWithEmail(person.name, person.email)}</option
-            >
+            <option value={person.id}>
+              {nameWithEmail(person.name, person.email)}
+            </option>
           {/each}
         </select>
       </div>
@@ -217,8 +217,10 @@
         <button
           type="button"
           class="btn btn-secondary"
-          onclick={applyQuarterPreset}>{$_('report.quarterPreset')}</button
+          onclick={applyQuarterPreset}
         >
+          {$_('report.quarterPreset')}
+        </button>
         <div class="range-row">
           <div class="field">
             <label for="range-from">{$_('report.fromLabel')}</label>
@@ -255,9 +257,9 @@
               {#each report.achievements as entry (entry.id)}
                 <li>
                   <InlineMarkdown text={entry.text} />
-                  <span class="text-muted entry-date"
-                    >— {formatDisplayDate(entry.date)}</span
-                  >
+                  <span class="text-muted entry-date">
+                    — {formatDisplayDate(entry.date)}
+                  </span>
                 </li>
               {/each}
             </ul>
@@ -273,9 +275,9 @@
               {#each report.growth as entry (entry.id)}
                 <li>
                   <InlineMarkdown text={entry.text} />
-                  <span class="text-muted entry-date"
-                    >— {formatDisplayDate(entry.date)}</span
-                  >
+                  <span class="text-muted entry-date">
+                    — {formatDisplayDate(entry.date)}
+                  </span>
                 </li>
               {/each}
             </ul>
@@ -292,9 +294,9 @@
                 <div class="goal">
                   <div class="goal-header">
                     <strong>{goal.title}</strong>
-                    <span class="tag {GOAL_STATUS_TAG_CLASSES[goal.status]}"
-                      >{$_(GOAL_STATUS_KEYS[goal.status])}</span
-                    >
+                    <span class="tag {GOAL_STATUS_TAG_CLASSES[goal.status]}">
+                      {$_(GOAL_STATUS_KEYS[goal.status])}
+                    </span>
                     <TrendSparkline
                       values={extractGoalProgressValues(goal.checkpoints)}
                       maxIndex={GOAL_PROGRESS_MAX_INDEX}
@@ -312,21 +314,23 @@
                     <ul class="checkpoints">
                       {#each goal.checkpoints as checkpoint (checkpoint.id)}
                         <li>
-                          <span class="text-muted checkpoint-date"
-                            >{formatDisplayDate(checkpoint.createdAt)}</span
-                          >
-                          {#if checkpoint.text}<span>{checkpoint.text}</span
-                            >{/if}
+                          <span class="text-muted checkpoint-date">
+                            {formatDisplayDate(checkpoint.createdAt)}
+                          </span>
+                          {#if checkpoint.text}<span>
+                              {checkpoint.text}
+                            </span>{/if}
                           {#if checkpoint.statusTag}<span
                               class="tag {CHECKPOINT_STATUS_TAG_CLASSES[
                                 checkpoint.statusTag
                               ]}"
-                              >{$_(
+                            >
+                              {$_(
                                 CHECKPOINT_STATUS_TAG_KEYS[
                                   checkpoint.statusTag
                                 ],
-                              )}</span
-                            >{/if}
+                              )}
+                            </span>{/if}
                         </li>
                       {/each}
                     </ul>

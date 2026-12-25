@@ -202,14 +202,14 @@
         <p class="text-muted status-line">
           {$_('activate.renewalCreateCompany')}
         </p>
-        <a href="/create-company" class="btn btn-primary btn-block"
-          >{$_('activate.createCompanyAgain')}</a
-        >
+        <a href="/create-company" class="btn btn-primary btn-block">
+          {$_('activate.createCompanyAgain')}
+        </a>
       {:else if 'signup' === link.renewal}
         <p class="text-muted status-line">{$_('activate.renewalSignup')}</p>
-        <a href="/signup" class="btn btn-primary btn-block"
-          >{$_('activate.signUpAgain')}</a
-        >
+        <a href="/signup" class="btn btn-primary btn-block">
+          {$_('activate.signUpAgain')}
+        </a>
       {:else}
         <p class="text-muted status-line">{$_('activate.renewalNone')}</p>
       {/if}

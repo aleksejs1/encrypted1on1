@@ -305,14 +305,14 @@
             </form>
           {:else}
             <span class="entry-text" class:done={item.done}>{item.text}</span>
-            <span class="tag tag-neutral"
-              >{resolveAuthorLabel(
+            <span class="tag tag-neutral">
+              {resolveAuthorLabel(
                 item.authorId,
                 myUserId,
                 authorNames,
                 $_('anketa.you'),
-              )}</span
-            >
+              )}
+            </span>
             {#if item.authorId === myUserId}
               {#if confirmingDeleteOutcomeId === item.id}
                 <span class="outcome-actions">
